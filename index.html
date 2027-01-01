@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un regalo para Byron ♡</title>
+<style>
+:root{--rose:#b85e70;--pink:#f5dfe2;--cream:#fffaf4;--ink:#49363a;--wine:#793c4c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.cover{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(circle at top left,#f9e8e9,transparent 55%),linear-gradient(145deg,#fffaf4,#f4dfe3)}
+.cover-inner{max-width:520px;border:1px solid #d9aab2;padding:42px 25px;background:#fffaf0e8;box-shadow:0 12px 35px #7a45501a}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--rose)}
+h1{font-size:clamp(2.4rem,9vw,4.3rem);font-weight:normal;margin:18px 0 10px;color:var(--wine)}
+.subtitle{font-style:italic;font-size:1.1rem}
+button{border:0;background:var(--wine);color:white;padding:14px 25px;border-radius:30px;font:14px Arial,sans-serif;letter-spacing:.04em;margin-top:24px;cursor:pointer}
+main{display:none;max-width:760px;margin:auto;padding:28px 18px 60px}
+section{margin:0 auto 34px}
+.kicker{text-align:center;color:var(--rose);font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+h2{text-align:center;color:var(--wine);font-weight:normal;font-size:2rem;margin:10px 0 20px}
+.letter{background:#fff;border:1px solid #ead2d5;padding:26px 23px;line-height:1.8;box-shadow:0 8px 25px #6e39400d}
+.letter p{margin:0 0 14px}
+.signature{text-align:right;font-style:italic;color:var(--wine)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.photo{background:white;padding:9px 9px 25px;box-shadow:0 5px 18px #50333a18;transform:rotate(var(--tilt))}
+.photo img{display:block;width:100%;height:245px;object-fit:cover;background:#f2e6e5}
+.photo span{display:block;text-align:center;font-style:italic;font-size:.95rem;padding-top:10px}
+.note{background:#f7e7e8;padding:22px;text-align:center;line-height:1.7;font-style:italic}
+.future{text-align:center;line-height:1.8;padding:8px 15px}
+.end{text-align:center;color:var(--wine);font-size:1.35rem;font-style:italic;padding:25px 0}
+footer{text-align:center;color:#9b7b80;font:11px Arial,sans-serif;letter-spacing:.1em}
+@media(max-width:480px){.gallery{gap:10px}.photo{padding:7px 7px 20px}.photo img{height:185px}main{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<div class="cover" id="cover">
+  <div class="cover-inner">
+    <div class="eyebrow">un pequeño universo para nosotros</div>
+    <h1>Javiera &amp; Byron</h1>
+    <div class="subtitle">Hay historias que se sienten como un regalo.</div>
+    <button onclick="document.getElementById('cover').style.display='none';document.getElementById('content').style.display='block';window.scrollTo(0,0)">Abrir mi regalo ♡</button>
+  </div>
+</div>
+<main id="content">
+  <section>
+    <div class="kicker">para ti, bebé</div>
+    <h2>Lo que más amo de ti</h2>
+    <div class="letter">
+      <p>Me encanta la forma en que llegaste a mi vida y cómo, poco a poco, te convertiste en alguien tan importante para mí. Amo tu manera de mirarme, los detalles que tienes, nuestras conversaciones y esa tranquilidad bonita que siento cuando estoy contigo.</p>
+      <p>Me gusta nuestra historia: las miradas que se fueron encontrando, aquel primer Hershey’s Kiss, las mochilas, y ese capítulo estelar en el que por fin pusimos en palabras lo que veníamos sintiendo.</p>
+      <p>Yo ya imaginaba un futuro para mí, pero llegaste tú a complementarlo. Y ahora me ilusiona pensar en todo lo que todavía nos queda por vivir: los días simples, los viajes, nuestro hogar y todos esos planes que hemos ido soñando juntos.</p>
+      <p class="signature">Te volvería a elegir. ♡</p>
+    </div>
+  </section>
+  <section>
+    <div class="kicker">pedacitos de nosotros</div>
+    <h2>Nuestros recuerdos</h2>
+    <div class="gallery">
+      <div class="photo" style="--tilt:-1.5deg"><img src="IMG_20261231_014844_581%20(1).webp" alt="Un recuerdo de nosotros"><span>un recuerdo para guardar</span></div>
+      <div class="photo" style="--tilt:1.2deg"><img src="IMG_20261231_013744_905.webp" alt="Un recuerdo de nosotros"><span>contigo, siempre</span></div>
+      <div class="photo" style="--tilt:1.5deg"><img src="IMG_20261227_184621_745.webp" alt="Un recuerdo de nosotros"><span>de esos días bonitos</span></div>
+      <div class="photo" style="--tilt:-1deg"><img src="IMG_20261231_013610_222%20(1).jpg" alt="Un recuerdo de nosotros"><span>otro pedacito de nuestra historia</span></div>
+      <div class="photo" style="--tilt:-1.2deg"><img src="IMG_20261226_201044_251.webp" alt="Un recuerdo de nosotros"><span>mi lugar favorito: a tu lado</span></div>
+    </div>
+  </section>
+  <section>
+    <div class="kicker">lo que viene</div>
+    <h2>Una lista de sueños</h2>
+    <div class="note">Seguir descubriendo lugares juntos · cocinar algo rico · escaparnos un fin de semana · construir nuestro hogar · llenar álbumes de recuerdos · y algún día contarle a Anneliesse Aurora cómo empezó nuestra historia.</div>
+  </section>
+  <section class="future">
+    No necesito que cada día sea extraordinario. Me basta con que sigamos eligiéndonos, cuidándonos y haciendo espacio para todos esos momentos que todavía no conocemos.
+  </section>
+  <div class="end">100% intención de seguir eligiéndonos ♡</div>
+  <footer>HECHO CON MUCHO AMOR · JAVIERA PARA BYRON</footer>
+</main>
+</body>
+</html>
