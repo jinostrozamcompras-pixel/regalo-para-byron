@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8e9e8">
+<title>Javiera & Byron — Nuestra historia favorita</title>
+<style>
+:root{
+  --cream:#fffaf3;--paper:#fffdf8;--rose:#c98291;--rose-dark:#965767;
+  --blush:#f4dfe1;--wine:#6e3446;--ink:#4d3c3d;--muted:#8c7778;
+  --navy:#26364c;--line:#ead8d5;--shadow:0 18px 55px rgba(94,55,64,.12)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,a{font:inherit}
+button{cursor:pointer}
+.cover{min-height:100svh;display:grid;place-items:center;padding:28px 18px;position:relative;overflow:hidden;
+background:radial-gradient(circle at 15% 18%,#f8dfe2 0 8%,transparent 28%),radial-gradient(circle at 85% 78%,#e8dce5 0 7%,transparent 26%),linear-gradient(135deg,#fff9f1,#f8e9e8 55%,#f5e4df)}
+.cover:before,.cover:after{content:"✿";position:absolute;color:#c9829166;font-size:clamp(90px,20vw,190px);transform:rotate(-18deg)}
+.cover:before{left:-35px;top:5%}.cover:after{right:-28px;bottom:3%;transform:rotate(20deg)}
+.cover-card{position:relative;z-index:1;width:min(100%,560px);padding:clamp(30px,7vw,58px) 25px;text-align:center;background:#fffdf4e8;border:1px solid #fff;border-radius:5px;box-shadow:var(--shadow)}
+.eyebrow{font:11px/1.5 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--rose-dark)}
+h1{font-size:clamp(42px,10vw,76px);font-weight:normal;font-style:italic;line-height:1.02;color:var(--wine);margin:20px 0 12px}
+.subtitle{font-style:italic;color:var(--muted);font-size:17px;line-height:1.6}
+.ornament{color:var(--rose);letter-spacing:.5em;margin:24px 0}
+.primary{border:0;border-radius:999px;background:var(--wine);color:#fffaf3;padding:15px 26px;box-shadow:0 8px 20px #6e344633;transition:.2s}
+.primary:hover{transform:translateY(-2px);background:#85465a}
+.small-note{font:11px Arial,sans-serif;color:var(--muted);margin-top:18px}
+main{display:none}
+main.visible{display:block;animation:appear .8s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.topbar{position:sticky;top:0;z-index:5;background:#fffaf0eF;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 16px;text-align:center}
+.topbar span{font-style:italic;color:var(--wine);font-size:17px}
+section{padding:70px 20px;max-width:940px;margin:auto}
+.section-kicker{text-align:center;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rose-dark)}
+h2{text-align:center;font-size:clamp(30px,6vw,43px);font-style:italic;font-weight:normal;color:var(--wine);margin:10px 0 15px}
+.intro{text-align:center;max-width:620px;margin:0 auto;color:var(--muted);line-height:1.8}
+.paper{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);padding:clamp(24px,5vw,46px);position:relative}
+.letter{max-width:700px;margin:30px auto 0;transform:rotate(-.35deg)}
+.letter:before{content:"";position:absolute;inset:10px;border:1px dashed #e6c9c8;pointer-events:none}
+.letter p{position:relative;line-height:1.9;font-size:17px;margin:0 0 15px}
+.signature{text-align:right;color:var(--rose-dark);font-style:italic;font-size:22px;margin-top:25px!important}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:760px;margin:34px auto 0}
+.polaroid{background:#fff;padding:12px 12px 38px;box-shadow:0 9px 25px #4d3c3d16;transform:rotate(var(--tilt));}
+.photo-slot{aspect-ratio:4/3;background:linear-gradient(145deg,#f4e1df,#e9dfe6);display:grid;place-items:center;text-align:center;padding:15px;color:#986d78;font:12px Arial,sans-serif;line-height:1.5;overflow:hidden}
+.photo-slot img{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid figcaption{text-align:center;font-style:italic;color:var(--muted);font-size:14px;padding-top:13px}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.memory{padding:22px 16px;background:#fffdf8;border:1px solid var(--line);text-align:center;min-height:150px}
+.memory .symbol{font-size:25px;color:var(--rose)}
+.memory h3{font-size:18px;font-weight:normal;font-style:italic;color:var(--wine);margin:10px 0 7px}
+.memory p{font:12px/1.6 Arial,sans-serif;color:var(--muted);margin:0}
+.music-card{max-width:600px;margin:30px auto 0;padding:28px;background:linear-gradient(135deg,#f2dfe1,#f8eee5);border:1px solid #ead1d3;text-align:center}
+.record{width:100px;height:100px;margin:0 auto 18px;border-radius:50%;background:repeating-radial-gradient(circle,#352b36 0 2px,#51414f 3px 5px);display:grid;place-items:center;box-shadow:0 8px 20px #352b3633}
+.record:after{content:"J+B";width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#d9a1a9;color:#fff;font:10px Arial,sans-serif}
+.music-card p{color:var(--muted);line-height:1.7}
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;margin:22px auto 12px;background:#2d2229;overflow:hidden}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.music-link{display:inline-block;color:var(--wine);font:12px Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;margin-top:8px}
+.future{max-width:700px;margin:30px auto 0;text-align:center;padding:38px 25px;background:#fffdf8;border:1px solid var(--line);box-shadow:var(--shadow)}
+.future p{line-height:1.8;color:var(--muted)}
+.final{padding:65px 20px 80px;text-align:center;background:linear-gradient(160deg,#f8e8e8,#fff9f1)}
+.final h2{font-size:clamp(32px,7vw,48px)}
+.final .line{color:var(--rose-dark);font-style:italic;font-size:18px}
+footer{text-align:center;padding:22px;color:#a18a8b;font:10px Arial,sans-serif;letter-spacing:.1em}
+@media(max-width:600px){.gallery{gap:12px}.polaroid{padding:8px 8px 28px}.polaroid figcaption{font-size:12px}.memory-grid{grid-template-columns:1fr}.memory{min-height:auto}.cover-card{padding:38px 22px}}
+</style>
+</head>
+<body>
+<div class="cover" id="cover">
+  <div class="cover-card">
+    <div class="eyebrow">un pequeño universo para dos</div>
+    <h1>Javiera <span style="font-size:.55em">&</span> Byron</h1>
+    <div class="subtitle">Nuestra historia favorita<br>todavía se está escribiendo.</div>
+    <div class="ornament">♡ ✧ ♡</div>
+    <button class="primary" id="openGift">Abrir mi regalo</button>
+    <div class="small-note">hecho con amor, para ti</div>
+  </div>
+</div>
+<main id="gift">
+  <div class="topbar"><span>J + B · nuestro pequeño universo</span></div>
+  <section>
+    <div class="section-kicker">para ti, bebé</div>
+    <h2>Hay cosas que quiero que sepas</h2>
+    <p class="intro">No quería regalarte solamente algo que pudieras guardar. Quería dejarte un lugar al que puedas volver, donde estén algunas de las cosas que hemos vivido y muchas de las que todavía nos esperan.</p>
+    <div class="paper letter">
+      <p>Mi amor:</p>
+      <p>Me encanta la forma en que llegaste a mi vida y cómo, poco a poco, te convertiste en alguien tan importante para mí. Amo tu manera de mirarme, los detalles que tienes, nuestras conversaciones y esa tranquilidad bonita que siento cuando estoy contigo.</p>
+      <p>Me gusta nuestra historia: las miradas que se fueron encontrando, aquel primer Hershey’s Kiss, las mochilas y ese capítulo estelar en el que por fin pusimos en palabras lo que veníamos sintiendo.</p>
+      <p>Yo ya imaginaba un futuro para mí, pero llegaste tú a complementarlo. Y ahora me ilusiona pensar en todo lo que todavía nos queda por vivir: los días simples, los viajes, nuestro hogar y todos esos planes que hemos ido soñando juntos.</p>
+      <p class="signature">Con todo mi amor,<br>Javiera ♡</p>
+    </div>
+  </section>
+  <section style="background:#f8eeeb;max-width:none">
+    <div style="max-width:940px;margin:auto">
+      <div class="section-kicker">nuestro archivo de recuerdos</div>
+      <h2>Pequeños instantes, enormes recuerdos</h2>
+      <p class="intro">Cinco pedacitos de nuestra historia, para volver a ellos cada vez que queramos.</p>
+      <div class="gallery">
+        <figure class="polaroid" style="--tilt:-2deg"><div class="photo-slot"><img src="IMG_20261231_014844_581%20(1).webp" alt="Un recuerdo de nosotros"></div><figcaption>un recuerdo para guardar</figcaption></figure>
+        <figure class="polaroid" style="--tilt:2deg"><div class="photo-slot"><img src="IMG_20261231_013744_905.webp" alt="Un recuerdo de nosotros"></div><figcaption>contigo, siempre</figcaption></figure>
+        <figure class="polaroid" style="--tilt:1deg"><div class="photo-slot"><img src="IMG_20261227_184621_745.webp" alt="Un recuerdo de nosotros"></div><figcaption>de esos días bonitos</figcaption></figure>
+        <figure class="polaroid" style="--tilt:-2deg"><div class="photo-slot"><img src="IMG_20261231_013610_222%20(1).jpg" alt="Un recuerdo de nosotros"></div><figcaption>otro pedacito de nuestra historia</figcaption></figure>
+        <figure class="polaroid" style="--tilt:-1deg"><div class="photo-slot"><img src="IMG_20261226_201044_251.webp" alt="Un recuerdo de nosotros"></div><figcaption>mi lugar favorito: a tu lado</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="section-kicker">cosas que son tan nuestras</div>
+    <h2>Si alguien pregunta por nosotros...</h2>
+    <p class="intro">Hay detalles que quizá para el resto son pequeños, pero que para mí siempre van a tener un significado especial.</p>
+    <div class="memory-grid">
+      <article class="memory"><div class="symbol">♡</div><h3>El primer gesto</h3><p>Un Hershey Kiss y el comienzo de algo que ninguno quería dejar pasar.</p></article>
+      <article class="memory"><div class="symbol">✧</div><h3>Las mochilas</h3><p>Dos mochilas, dos personas y un recuerdo que ya es parte de nuestra historia.</p></article>
+      <article class="memory"><div class="symbol">☾</div><h3>El capítulo estelar</h3><p>Ese momento en que nos atrevimos a decir lo que sentíamos.</p></article>
+    </div>
+  </section>
+  <section style="background:#f8eeeb;max-width:none">
+    <div style="max-width:940px;margin:auto">
+      <div class="section-kicker">para escuchar cerquita</div>
+      <h2>Nuestra banda sonora</h2>
+      <div class="music-card">
+        <div class="record"></div>
+        <h3 style="font-style:italic;font-weight:normal;color:var(--wine);font-size:25px">La promesa · Melendi</h3>
+        <p>Esta canción tiene un lugar especial en nuestra historia. Tú la escuchabas pensando en mí y un día me la cantaste. Desde entonces, ya no es solamente una canción: también es uno de esos recuerdos nuestros que quiero guardar aquí.</p>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube-nocookie.com/embed/7XPmRUp_Yf4" title="Melendi - La promesa (videoclip oficial)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p style="font-style:italic;color:var(--wine)">Y si algún día vuelves a cantármela, quiero que sepas que voy a guardar ese momento también.</p>
+        <a class="music-link" href="https://www.youtube.com/watch?v=7XPmRUp_Yf4" target="_blank" rel="noopener">Ver la canción en YouTube ↗</a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="section-kicker">lo que todavía nos espera</div>
+    <h2>Me ilusiona todo lo que viene</h2>
+    <div class="future">
+      <p>Quiero seguir descubriendo lugares contigo, compartir mañanas tranquilas, reírnos de nuestras tonteras, cocinar algo rico, escaparnos un fin de semana, construir nuestro hogar y llenar la vida de recuerdos que algún día miraremos con cariño.</p>
+      <p>Y guardar un espacio muy especial para ese futuro que tantas veces hemos imaginado, con nuestra pequeña Anneliesse Aurora.</p>
+      <p>Me basta con que sigamos eligiéndonos, cuidándonos y haciendo espacio para todos esos momentos que todavía no conocemos.</p>
+      <div class="ornament">♡ ✧ ♡</div>
+      <p style="font-style:italic;color:var(--wine);font-size:20px">No es solamente lo que soñamos. Es que quiero vivirlo contigo.</p>
+    </div>
+  </section>
+  <div class="final">
+    <div class="section-kicker">fin de esta página, no de nuestra historia</div>
+    <h2>Te volvería a elegir.</h2>
+    <p class="line">Hoy, mañana y en todas las páginas que nos falten.</p>
+    <div class="ornament">♡</div>
+    <div class="eyebrow">100% intención de seguir eligiéndonos</div>
+  </div>
+  <footer>HECHO CON AMOR · JAVIERA PARA BYRON</footer>
+</main>
+<script>
+document.getElementById('openGift').addEventListener('click',()=>{
+  document.getElementById('cover').style.display='none';
+  const gift=document.getElementById('gift');gift.classList.add('visible');
+  window.scrollTo({top:0,behavior:'instant'});
+});
+</script>
+</body>
+</html>
